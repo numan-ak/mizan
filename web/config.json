@@ -1,0 +1,26 @@
+{
+  "name": "Mizan — Invoice extraction that checks the math",
+  "short_name": "Mizan",
+  "description": "Turkish invoice extraction with arithmetic checks, running fully in your browser.",
+  "package": "mizan",
+  "module": "mizan.api:app",
+  "index": "src/mizan/static/index.html",
+  "routes": [
+    "/status",
+    "/health",
+    "/extract/"
+  ],
+  "requirements": [
+    "fastapi==0.163.1",
+    "pydantic==2.14.3",
+    "python-multipart==0.0.34",
+    "pypdf==7.1.0"
+  ],
+  "env": {
+    "MIZAN_LLM_BASE_URL": "http://llm.unavailable-in-browser"
+  },
+  "theme_color": "#14936a",
+  "background_color": "#eef1f4",
+  "sounds": "app",
+  "sound_button_before": "#themeBtn"
+}

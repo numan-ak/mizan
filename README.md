@@ -8,6 +8,8 @@
 
 > *Mizan* is the Turkish accounting term for a trial balance (and literally "scale"). Here, it's the step that makes sure the books balance before data goes anywhere.
 
+**▶ Try it: https://numanak-b221210105.github.io/mizan/** (phone and desktop, installable, nothing is uploaded)
+
 ![Mizan web UI](docs/screenshot.jpg)
 
 ## Features
@@ -61,6 +63,21 @@ Key design decisions:
 | **`Decimal`, never `float`** | Money. |
 | **Synthetic eval set + harness** | You can't improve what you don't measure. No real customer data in the repo. |
 | **LLM client injected** | Whole pipeline is testable offline with a fake client; CI needs no API key. |
+
+## Web version (runs in your browser)
+
+The live demo has no server. The **same Python package** (`src/mizan`, FastAPI app included) runs inside the browser with [Pyodide](https://pyodide.org), CPython compiled to WebAssembly:
+
+```
+page ── fetch("/extract/text") ──► Web Worker ──► Pyodide ──► mizan.api:app (ASGI) ──► response
+```
+
+- `web/pybridge.js` routes the page's API calls to a Web Worker instead of the network; `web/py-worker.mjs` hands them to the FastAPI app as ordinary ASGI requests.
+- The Python runtime and every wheel (`pydantic-core` included, built for WebAssembly) are served from the same site, so nothing comes from a CDN. A service worker caches them; after the first visit (~17 MB) it also works offline, and it can be installed on a phone or desktop as an app.
+- Invoices never leave the device.
+- **Limit:** the rule-based strategy works fully; the LLM fallback needs a local install (browsers cannot open sockets to Ollama/OpenAI from Python).
+
+Build it yourself: `python web/build.py`, then serve `site/` (for example `python -m http.server -d site`). GitHub Actions deploys it to Pages on every push.
 
 ## Quick start
 

@@ -159,6 +159,7 @@ main { max-width: 1320px; margin: 0 auto; padding: 26px 14px 60px; }
 .card h2 { margin: 0 0 14px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); display: flex; align-items: center; gap: 8px; }
 .card h2 .count { margin-left: auto; text-transform: none; letter-spacing: 0; font-weight: 500; }
 .sticky { position: sticky; top: 92px; }
+@media (max-width: 1000px) { .sticky { position: static; } }
 
 /* ---------- Input ---------- */
 .drop {
@@ -339,6 +340,17 @@ details summary { cursor: pointer; color: var(--ink-2); font-size: 13.5px; margi
 footer { text-align: center; color: var(--ink-3); font-size: 13px; padding: 10px 0 30px; }
 footer a { color: var(--ink-2); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* phones */
+.grid-2 > * { min-width: 0; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 640px) {
+  .card { padding: 16px; }
+  textarea, input, select { font-size: 16px; }
+  .seg button small { display: none; }
+  .verdict .amount b { font-size: 22px; }
+  .vat-row { grid-template-columns: 44px 1fr; }
+  .vat-row > :last-child { grid-column: 1 / -1; text-align: right; }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -555,6 +567,7 @@ const I18N = {
     "pop.on": "Connected to {p} at {h}. Model: {m}. The Auto and LLM strategies are available.",
     "pop.off": "No LLM at {h}. The Rules strategy works fully. To read any layout, install Ollama and run:",
     "pop.edit": "Or set another provider in the .env file.",
+    "pop.web": "This is the web version: the same Python code runs inside your browser, so nothing is uploaded. The Rules strategy works fully here. The LLM fallback needs a local install (see GitHub).",
     "time.now": "just now", "time.min": "{n} min ago", "time.hour": "{n} h ago", "time.day": "{n} d ago",
   },
   tr: {
@@ -603,6 +616,7 @@ const I18N = {
     "pop.on": "{h} adresindeki {p} sunucusuna bağlı. Model: {m}. Auto ve LLM stratejileri kullanılabilir.",
     "pop.off": "{h} adresinde LLM yok. Kural stratejisi tam çalışır. Her biçimi okumak için Ollama'yı kurup şunu çalıştırın:",
     "pop.edit": "Ya da .env dosyasında başka bir sağlayıcı tanımlayın.",
+    "pop.web": "Bu web sürümü: aynı Python kodu tarayıcının içinde çalışır, hiçbir şey yüklenmez. Kural stratejisi burada tam çalışır. LLM yedeği için yerel kurulum gerekir (GitHub'a bakın).",
     "time.now": "az önce", "time.min": "{n} dk önce", "time.hour": "{n} sa önce", "time.day": "{n} gün önce",
   },
 };
@@ -682,6 +696,7 @@ function renderStatus() {
   label.textContent = s.reachable ? `${t("llm.on")} · ${s.model}` : t("llm.off");
   pop.innerHTML = s.reachable
     ? `<b>${esc(s.provider)} · ${esc(s.model)}</b><p>${esc(t("pop.on", { p: s.provider, h: s.host, m: s.model }))}</p>`
+    : window.pybridge ? `<b>${t("llm.off")}</b><p>${esc(t("pop.web"))}</p><p><a href="https://github.com/numanak-b221210105/mizan" target="_blank" rel="noopener">GitHub</a></p>`
     : `<b>${t("llm.off")}</b><p>${esc(t("pop.off", { h: s.host }))}</p><p><code>ollama pull ${esc(s.model)}</code></p><p>${t("pop.edit")}</p>`;
 }
 $("#statusBtn").onclick = (e) => { e.stopPropagation(); $("#statusPop").classList.toggle("open"); };
@@ -751,8 +766,10 @@ async function run() {
     const data = await callExtract(pendingFile, textEl.value, strategy);
     renderResult(data, name, true);
     addHistory(name, data);
+    window.pybridge?.sound(data.invoice && data.errors.length === 0 ? "ok" : "err");
   } catch (err) {
     $("#result").innerHTML = `<div class="verdict bad"><div class="badge">${icon("x")}</div><div><h3>${t("toast.error")}</h3><p>${esc(err.message)}</p></div></div>`;
+    window.pybridge?.sound("err");
   } finally {
     runBtn.disabled = false; runBtn.innerHTML = `${icon("sparkle")}<span>${t("in.run")}</span>`;
     if (innerWidth < 1000) $("#result").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -783,7 +800,8 @@ function renderResult(r, name, animate) {
   const notes = [...r.errors.map((m) => `<li class="e">${esc(m)}</li>`), ...r.warnings.map((m) => `<li class="w">${esc(m)}</li>`)];
   if (!inv && notes.length) h += `<ul class="notes">${notes.join("")}</ul>`;
   if (!inv && status && !status.llm.reachable)
-    h += `<div class="check skip"><span class="ic">${icon("info")}</span><div>${esc(t("pop.off", { h: status.llm.host }))}<small><code>ollama pull ${esc(status.llm.model)}</code></small></div></div>`;
+    h += window.pybridge ? `<div class="check skip"><span class="ic">${icon("info")}</span><div>${esc(t("pop.web"))}</div></div>`
+      : `<div class="check skip"><span class="ic">${icon("info")}</span><div>${esc(t("pop.off", { h: status.llm.host }))}<small><code>ollama pull ${esc(status.llm.model)}</code></small></div></div>`;
   if (inv) {
     h += `<div class="kpis">
       <div class="kpi"><small>${t("k.subtotal")}</small><b>${money(inv.subtotal, cur)}</b></div>
@@ -880,6 +898,7 @@ async function runBatch(files) {
     prog.firstElementChild.style.width = `${((i + 1) / files.length) * 100}%`;
     renderBatch();
   }
+  window.pybridge?.sound(batchState.every((b) => b.result?.invoice && !b.result.errors.length) ? "ok" : "err");
 }
 function renderBatch() {
   const done = batchState.filter((b) => b.result), ok = done.filter((b) => b.result.invoice && !b.result.errors.length);
