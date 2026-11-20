@@ -75,6 +75,7 @@ page ── fetch("/extract/text") ──► Web Worker ──► Pyodide ──
 - `web/pybridge.js` routes the page's API calls to a Web Worker instead of the network; `web/py-worker.mjs` hands them to the FastAPI app as ordinary ASGI requests.
 - The Python runtime and every wheel (`pydantic-core` included, built for WebAssembly) are served from the same site, so nothing comes from a CDN. A service worker caches them; after the first visit (~17 MB) it also works offline, and it can be installed on a phone or desktop as an app.
 - Invoices never leave the device.
+- **On phones:** installable from the browser (Android shows an install button; on iPhone a one-time hint explains *Share → Add to Home Screen*, which also keeps the data, since Safari may clear site data that is not used for a week). Soft synthesized interface sounds follow the phone's silent switch and can be muted from the header.
 - **Limit:** the rule-based strategy works fully; the LLM fallback needs a local install (browsers cannot open sockets to Ollama/OpenAI from Python).
 
 Build it yourself: `python web/build.py`, then serve `site/` (for example `python -m http.server -d site`). GitHub Actions deploys it to Pages on every push.
