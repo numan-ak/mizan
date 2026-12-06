@@ -494,7 +494,7 @@ footer a { color: var(--ink-2); }
 </main>
 
 <footer>
-  Mizan <span id="ver"></span> · <a href="/docs">API docs</a> · <a href="https://github.com/numanak-b221210105/mizan" target="_blank" rel="noopener">GitHub</a> · MIT
+  Mizan <span id="ver"></span> · <a href="/docs">API docs</a> · <a href="https://github.com/numan-ak/mizan" target="_blank" rel="noopener">GitHub</a> · MIT
 </footer>
 
 <!-- ============ WELCOME ============ -->
@@ -696,7 +696,7 @@ function renderStatus() {
   label.textContent = s.reachable ? `${t("llm.on")} · ${s.model}` : t("llm.off");
   pop.innerHTML = s.reachable
     ? `<b>${esc(s.provider)} · ${esc(s.model)}</b><p>${esc(t("pop.on", { p: s.provider, h: s.host, m: s.model }))}</p>`
-    : window.pybridge ? `<b>${t("llm.off")}</b><p>${esc(t("pop.web"))}</p><p><a href="https://github.com/numanak-b221210105/mizan" target="_blank" rel="noopener">GitHub</a></p>`
+    : window.pybridge ? `<b>${t("llm.off")}</b><p>${esc(t("pop.web"))}</p><p><a href="https://github.com/numan-ak/mizan" target="_blank" rel="noopener">GitHub</a></p>`
     : `<b>${t("llm.off")}</b><p>${esc(t("pop.off", { h: s.host }))}</p><p><code>ollama pull ${esc(s.model)}</code></p><p>${t("pop.edit")}</p>`;
 }
 $("#statusBtn").onclick = (e) => { e.stopPropagation(); $("#statusPop").classList.toggle("open"); };
