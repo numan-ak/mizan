@@ -1,6 +1,6 @@
 # Mizan
 
-![CI](https://github.com/numanak-b221210105/mizan/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/numan-ak/mizan/actions/workflows/ci.yml/badge.svg)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -8,7 +8,7 @@
 
 > *Mizan* is the Turkish accounting term for a trial balance (and literally "scale"). Here, it's the step that makes sure the books balance before data goes anywhere.
 
-**▶ Try it: https://numanak-b221210105.github.io/mizan/** (phone and desktop, installable, nothing is uploaded)
+**▶ Try it: https://numan-ak.github.io/mizan/** (phone and desktop, installable, nothing is uploaded)
 
 ![Mizan web UI](docs/screenshot.jpg)
 
@@ -93,7 +93,7 @@ The script creates a virtual environment, installs dependencies, and opens the w
 <summary>Manual setup</summary>
 
 ```bash
-git clone https://github.com/numanak-b221210105/mizan && cd mizan
+git clone https://github.com/numan-ak/mizan && cd mizan
 python -m venv .venv
 .venv\Scripts\activate            # macOS/Linux: source .venv/bin/activate
 pip install -e ".[dev]"
@@ -180,4 +180,4 @@ MIT © Numan AK
 ## Author
 
 **Numan AK** — Computer Engineering, Sakarya University
-[GitHub @numanak-b221210105](https://github.com/numanak-b221210105)
+[GitHub @numan-ak](https://github.com/numan-ak)
