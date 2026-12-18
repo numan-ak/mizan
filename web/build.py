@@ -14,6 +14,7 @@ import hashlib
 import io
 import json
 import re
+from html import escape
 import shutil
 import subprocess
 import sys
@@ -99,6 +100,12 @@ def page(index: Path) -> str:
         f'<script src="appkit.js"></script>\n'
         f'<script src="pybridge.js" data-app="{CFG["short_name"]}" data-accent="{CFG["theme_color"]}" data-routes="{",".join(CFG["routes"])}" data-sounds="{CFG.get("sounds", "auto")}" data-sound-before="{CFG.get("sound_button_before", "")}"></script>\n'
     )
+    # search engines: a description and the page's own address, unless the page already has them
+    desc = CFG.get("meta_description") or CFG["description"]
+    if not re.search(r'<meta[^>]+name="description"', html):
+        head = f'<meta name="description" content="{escape(desc, quote=True)}">\n' + head
+    if CFG.get("site_url") and not re.search(r'<link[^>]+rel="canonical"', html):
+        head = f'<link rel="canonical" href="{CFG["site_url"]}">\n' + head
     if not re.search(r'<meta[^>]+name="viewport"', html):
         head = '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' + head
     i = html.lower().find("</title>")

@@ -2,6 +2,8 @@
   "name": "Mizan — Invoice extraction that checks the math",
   "short_name": "Mizan",
   "description": "Turkish invoice extraction with arithmetic checks, running fully in your browser.",
+  "meta_description": "Mizan: Türk faturalarından doğrulanmış veri çıkarır; kalem toplamları, KDV oranları ve VKN/TCKN kontrol edilir. Hiçbir şey yüklenmez. Invoice extraction that checks the math.",
+  "site_url": "https://numan-ak.github.io/mizan/",
   "package": "mizan",
   "module": "mizan.api:app",
   "index": "src/mizan/static/index.html",
