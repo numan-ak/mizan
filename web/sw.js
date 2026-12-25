@@ -1,8 +1,10 @@
 // Offline support: the page, the Python runtime and the wheels are cached after the first visit.
-const CACHE = "pyb-__VERSION__";
+// Sister projects live on the same origin, so the cache name carries the folder and only our own is cleared.
+const APP = "pyb-" + new URL(self.registration.scope).pathname.replace(/\W/g, "") + "-";
+const CACHE = APP + "__VERSION__";
 self.addEventListener("install", (e) => { self.skipWaiting(); });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("pyb-") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => (k.startsWith(APP) || /^pyb-[0-9a-f]+$/.test(k)) && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", (e) => {
   const req = e.request;
