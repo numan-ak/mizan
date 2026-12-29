@@ -8,7 +8,7 @@
 
 > *Mizan* is the Turkish accounting term for a trial balance (and literally "scale"). Here, it's the step that makes sure the books balance before data goes anywhere.
 
-**▶ Try it: https://numan-ak.github.io/mizan/** (phone and desktop, installable, nothing is uploaded)
+**▶ Try it: https://numanak.com/mizan/** (phone and desktop, installable, nothing is uploaded)
 
 ![Mizan web UI](docs/screenshot.jpg)
 
