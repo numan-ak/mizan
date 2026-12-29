@@ -180,4 +180,4 @@ MIT © Numan AK
 ## Author
 
 **Numan AK** — Computer Engineering, Sakarya University
-[GitHub @numan-ak](https://github.com/numan-ak)
+[numanak.com](https://numanak.com) · [GitHub](https://github.com/numan-ak) · [LinkedIn](https://www.linkedin.com/in/numan-ak) · [hello@numanak.com](mailto:hello@numanak.com)
