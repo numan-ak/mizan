@@ -133,7 +133,7 @@ curl -F "file=@evals/dataset/05_b.txt" "localhost:8000/extract/file?strategy=rul
 
 ```bash
 docker build -t mizan .
-docker run -p 8000:8000 --env-file .env mizan
+docker run -p 127.0.0.1:8000:8000 --env-file .env mizan
 ```
 
 ## Evaluation
